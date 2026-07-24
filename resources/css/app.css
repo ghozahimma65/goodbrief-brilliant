@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    
+    /* Luxury Brand Colors */
+    --color-brand-primary: #2D2D2D;
+    --color-brand-secondary: #F5F5F5;
+    --color-brand-accent: #8A8A8A;
+    --color-brand-bg: #FFFFFF;
+    --color-brand-text: #111111;
+    
+    /* Custom spacing & ease */
+    --transition-timing-function-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@utility animate-fade-in-up {
+    animation: fadeInUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@utility animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@utility delay-100 {
+    animation-delay: 100ms;
+}
+
+@utility delay-200 {
+    animation-delay: 200ms;
+}
+
+@utility delay-300 {
+    animation-delay: 300ms;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Custom scroll behaviour and scrollbar for high-end feel */
+html {
+    scroll-behavior: smooth;
+    color: var(--color-brand-text);
+    background-color: var(--color-brand-bg);
+}
+
+::selection {
+    background-color: var(--color-brand-primary);
+    color: var(--color-brand-bg);
+}
